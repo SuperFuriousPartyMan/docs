@@ -1,6 +1,6 @@
 # dxFeed
 
-dxFeed is a market data provider. Turn it on and DegenView searches and charts its markets like any other: they appear in the symbol search with the dxFeed logo and work in [watchlists](/markets/watchlists), [Pine](/pine/overview) scripts, [comparisons](/charts/compare) and [replay](/trading/replay). Use its free public demo, or your own dxFeed account.
+dxFeed is a market data provider. Turn it on and DegenView searches and charts its markets like any other: they appear in the symbol search with the dxFeed logo and work in [watchlists](/markets/watchlists), [Pine](/pine/overview) scripts, [comparisons](/charts/compare) and [replay](/trading/replay). Use its free public demo, your own dxFeed account, or your tastytrade account.
 
 DegenView never trades on these symbols. Nothing from dxFeed appears until you turn it on.
 
@@ -10,15 +10,25 @@ Use the **dxFeed** step of the [Setup Assistant](/getting-started/setup-assistan
 
 1. Open **Settings ▸ Market Data** and unfold the **dxFeed** card.
 2. Turn on **Use dxFeed**.
-3. Choose **Public demo**, or **My account**.
+3. Choose **Public demo**, **My account** or **tastytrade**.
 
-The card's badge reads **On** once dxFeed is ready. With **My account** it reads **Not configured** until an address and a token are saved.
+The card's badge reads **On** once dxFeed is ready. With **My account** it reads **Not configured** until an address and a token are saved, and with **tastytrade** until your credentials are.
 
 ![The dxFeed card in Settings](/images/settings/dxfeed.png)
 
 For **My account**, type the **WebSocket address** (it starts with `wss://`) and the **Token** from your dxFeed welcome letter. The address saves as you type, the token when you leave its field. The token is kept in your system's password storage (see [Platforms](/reference/platforms)); leaving the field empty keeps the saved one. If it cannot be saved, the card says why.
 
-Switching dxFeed off, or changing between the demo and your account, applies to open charts at once.
+Switching dxFeed off, or changing between these choices, applies to open charts at once.
+
+## Sign in with tastytrade
+
+With a tastytrade account, DegenView fetches the daily quote token itself, so you type nothing again.
+
+1. At [tastytrade](https://my.tastytrade.com), open **Manage ▸ My Profile ▸ API ▸ OAuth Applications** and create an application with the **read** scope. Copy its client secret; it is shown once.
+2. On that application, choose **Manage**, then **Create Grant**, and copy the refresh token.
+3. In the **dxFeed** card choose **tastytrade** and type the **Client secret** and **Refresh token**. They are saved when you leave the fields.
+
+The card says **Signed in to tastytrade.** once it worked. Both are kept in your system's password storage; **Remove credentials** deletes them. The refresh token does not expire, so treat it like a password.
 
 ## The public demo
 
@@ -45,7 +55,7 @@ To search dxFeed alone, put `DXFEED:` before the symbol. Symbols are written as 
 
 - **Turn on dxFeed in Settings to use its charts.** The **Use dxFeed** switch is off.
 - **Add your dxFeed address and token in Settings.** **My account** is chosen, and the address or the token is missing.
-- **dxFeed refused your token. Check it in Settings.** Enter the token from your dxFeed welcome letter again.
+- **dxFeed refused your token. Check it in Settings.** With **My account**, enter the token from your dxFeed welcome letter again. With **tastytrade**, create a new grant and enter both values.
 - **dxFeed could not be reached.** Check the address and your connection (see [Network and proxy](/settings/network)).
 - **No data.** dxFeed says nothing about a symbol it does not know, or about data your connection does not include.
 
