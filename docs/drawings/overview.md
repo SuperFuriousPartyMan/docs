@@ -116,7 +116,7 @@ A floating toolbar appears next to it with colours, thickness, line style, text,
 
 ![A selected line with its floating toolbar](/images/drawings/selected-line.png)
 
-The **Settings** button, or a double-click, opens the properties dialog. Its tabs depend on the tool: Style, Text, Coordinates and Visibility are common. Coordinates edit price and a UTC date and time. Visibility turns the drawing on or off per timeframe. Changes show live; **OK** keeps them and **Cancel** discards them.
+The **Settings** button, or a double-click, opens the properties dialog. Its tabs depend on the tool: Style, Text, Coordinates and Visibility are common. Coordinates edit price and a UTC date and time. Visibility turns the drawing on or off per timeframe. Changes show live; **OK** keeps them and **Cancel** discards them. A click outside the dialog closes it and keeps the changes.
 
 ![The properties dialog of a trend line](/images/drawings/properties.png)
 
