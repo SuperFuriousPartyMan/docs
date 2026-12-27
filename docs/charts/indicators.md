@@ -103,6 +103,12 @@ Hover a pane to show its buttons in its top right corner:
 
 In **Chart settings ▸ Canvas**, **Buttons ▸ Pane** chooses when the buttons show, and **Pane separators** styles the line above each pane.
 
+### Zoom a pane
+
+Drag the scale at the right of a pane up to make its values taller, or down to flatten them. The mouse wheel and a trackpad pinch work there too. The price chart and the other panes stay as they are.
+
+Double-click the pane's scale to go back to the fitted range. **Reset chart view** resets every pane. The zoom is saved with the layout.
+
 ### Resize a pane
 
 Drag the line above a pane up or down. Over the line the pointer becomes a resize arrow.

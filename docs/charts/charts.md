@@ -48,6 +48,7 @@ Chart type, **Indicators** and **Chart settings** act on the focused chart, the 
 | Drag the price axis | Stretches the price range. |
 | Drag the time axis | Stretches the bars. The newest bar stays put. |
 | Double-click the price axis | Turns autoscale back on. |
+| Drag, wheel or pinch on an indicator pane's scale | [Zooms that pane's values](/charts/indicators#zoom-a-pane). |
 | Double-click the time axis | Jumps to the newest bars at default spacing. |
 | Esc during a drag | Puts the view back where the drag started. |
 
