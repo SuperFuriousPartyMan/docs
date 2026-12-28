@@ -4,7 +4,7 @@ Paper trading lets you practise with simulated money on the same charts you alre
 
 ## Open the panel and set up an account
 
-Click the **Paper Trading** tile in the tool sidebar to show the panel. A **PAPER** marker is always visible so you never mix it up with real money.
+Click the **Trading panel** tile in the tool sidebar to show the panel. A **PAPER** marker is always visible so you never mix it up with real money.
 
 The first time you open it, DegenView creates an account called **Paper Trading** with a starting balance of 100,000 USD. Create more from the panel's account menu with **New Account…**. The account sheet has:
 
