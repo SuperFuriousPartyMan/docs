@@ -86,6 +86,21 @@ Yahoo Finance lists shares and ETFs on the Colombian exchange (Bolsa de Valores 
 - Candles come in 1m, 5m, 15m, 30m and 1D; other lengths are built from them. Candles of 2, 3 or 4 hours are cut from midnight in Bogotá, not from the open.
 - There is no pre or post market, no options, no company events or financials, and a [portfolio](/portfolio/overview) cannot hold them yet, because it cannot convert Colombian pesos.
 
+## Indian stocks and indices
+
+Yahoo Finance lists shares and ETFs on the National Stock Exchange of India under the suffix `.NS`, with no key: for example `RELIANCE.NS`, `TCS.NS`, `HDFCBANK.NS` or `M&M.NS`. Search by company name or ticker, or type `NSE:RELIANCE` as TradingView writes it.
+
+The **Nifty 50** (`^NSEI`) and **Nifty Bank** (`^NSEBANK`) are under **Indian indices** on the **Indices** tab. `NIFTY`, `BANKNIFTY`, `NSE:NIFTY` and `NSE:BANKNIFTY` find them too.
+
+- Prices are in Indian rupees.
+- The exchange trades on weekdays from 09:15 to 15:30 in Mumbai. A price reads as live only in those hours. The exchange's holidays are not taken into account.
+- Candles come in 1m, 5m, 15m, 30m and 1D, and 1h for the two indices; other lengths are built from them. Intraday candles start at the 09:15 open, so the last hourly one covers a quarter hour.
+- A share's hourly candles reach back about 59 days, the indices' about two years.
+- Intraday volume of a share leaves out the first five minutes of each day, which Yahoo Finance does not send. Daily volume includes them.
+- The indices have no volume.
+- There is no pre or post market, no options, no company events or financials, and a [portfolio](/portfolio/overview) cannot hold these shares yet, because it cannot convert rupees.
+- Shares listed only on the Bombay Stock Exchange (`.BO`) and other Indian indices cannot be charted.
+
 ## Russian shares and ETFs
 
 The Moscow Exchange (MOEX) lists the shares, depositary receipts and ETFs of its main board, with no key. They are under **Stocks**, **ETFs** and **All**, grouped as **Moscow Exchange**. Search by ticker or by company name, in Latin or Russian letters: `sber`, `gazprom` or `Сбербанк`. A watchlist imports one as `MOEX:SBER`.
@@ -125,7 +140,7 @@ An index is a number, not something you own:
 - It cannot be added to a [portfolio](/portfolio/transactions).
 - It has no company events, financials or pre and post market price.
 - Where there is no volume, **Volume Bars** and **Volume candles** are unavailable.
-- Candles cover 09:30 to 16:00 New York, except for the VIX. Other Cboe indices such as `^VIX9D` and `^VXN`, Treasury yields and indices outside the US cannot be charted.
+- Candles cover 09:30 to 16:00 New York, except for the VIX. Other Cboe indices such as `^VIX9D` and `^VXN`, Treasury yields and other indices outside the US, apart from the [Indian ones](#indian-stocks-and-indices), cannot be charted.
 
 A watchlist imports one as `YAHOO:^GSPC`.
 
@@ -151,16 +166,20 @@ The crypto market as TradingView counts it under `CRYPTOCAP`: the 125 coins of t
 | `BTC.D` | Bitcoin's share of `TOTAL` | percent |
 | `ETH.D` | Ether's share of `TOTAL` | percent |
 | `USDT.D` | Tether's share of `TOTAL` | percent |
+| `OTHERS` | `TOTAL` without the ten biggest coins | US dollars |
+| `OTHERS.D` | The share of `TOTAL` that `OTHERS` is | percent |
 
 Type the ticker (`TOTAL`, `BTC.D`) or the start of a word of the name (`dominance`, `tether`); `CRYPTOCAP:TOTAL` works too. They are listed above DEXScreener's tokens and CoinGecko's coins that carry the same name, and a coin such as `btc` still lists its own markets first, then its dominance, then the caps that only name it (`TOTAL2` is "excluding BTC"). A cap is written in thousands, millions, billions or trillions of dollars (`1.729T`), a dominance as a percent with two decimals.
 
 - The data is CoinMarketCap's website data, not an official feed, so it can change or stop without notice. The chart says so under its title.
-- The past is CoinMarketCap's whole market, scaled by the share the top 125 coins have of it today. TradingView recalculates its own past when its list of coins changes, so before about 2025 the two can differ by 1 to 3 %.
+- The past is CoinMarketCap's whole market, scaled month by month to what TradingView shows. Recent years are usually within half a percent for `TOTAL` and `BTC.D`, and earlier ones can differ more.
+- `ETH.D`, `OTHERS` and `OTHERS.D` start in July 2017, as TradingView's `ETH.D` does.
+- `OTHERS` and `OTHERS.D` leave out the ten biggest coins **of each day**, stablecoins included. One of today's ten places is taken by Lido Staked ETH, which `TOTAL` does not count. They are what remains after the big coins, so differences from TradingView show more here: since 2023 the share is usually within a quarter of a point, 2021 and 2022 within half a point, single weeks can be 2 points off, and candles can have longer wicks. The first picture of one takes about half a minute.
 - Candles come in any length that is a whole number of 5 minutes, from **5m** up. **1m** and seconds are not offered.
 - Each candle is built from the finest readings that cover it, never from two kinds: candles of up to about six days (a day, 4 hours) from 5-minute readings for the newest week or two, candles up to about eleven weeks (a week, a month) from hourly readings, and quarters, years and anything older from CoinMarketCap's daily snapshot reading or readings of that UTC day, so an old day's high and low come from few samples. A candle keeps how it was built while it is open, when it closes and after a restart, so its high and low do not change at the close. The first picture of a long chart takes a few seconds, as the site is asked about once a second.
 - There is no volume, and the charts refresh slowly: the site is asked about once a second at most.
 - They take indicators and [price alerts](/alerts/price-alerts), and can be put in a [watchlist](/markets/watchlists). They cannot be traded on [paper](/trading/paper-trading) or added to a [portfolio](/portfolio/transactions).
-- A watchlist imports one as `CRYPTOCAP:TOTAL`, and an import from TradingView offers `CRYPTOCAP:TOTAL`, `TOTAL2`, `TOTAL3`, `BTC.D`, `ETH.D` and `USDT.D` as **Not the same figure**: both count the same 125 coins, but from different data, and DegenView scales the past by today's share, so recent levels agree closely, older ones can differ by a few percent, and a drawing placed on one can land a little off on the other. Its other tickers, such as `USDC.D`, are not matched.
+- A watchlist imports one as `CRYPTOCAP:TOTAL`, and an import from TradingView offers `CRYPTOCAP:TOTAL`, `TOTAL2`, `TOTAL3`, `BTC.D`, `ETH.D`, `USDT.D`, `OTHERS` and `OTHERS.D` as **Not the same figure**: both count the same 125 coins, but from different data, so levels agree closely but not exactly, and a drawing placed on one can land a little off on the other. Its other tickers, such as `USDC.D`, are not matched.
 - [Scripts can read them](/pine/language#crypto-market-caps-and-exchange-prefixes) as `CRYPTOCAP:TOTAL` or just `TOTAL`.
 
 ## Futures and currency pairs

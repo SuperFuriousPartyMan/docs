@@ -40,7 +40,7 @@ Click a card to unfold it. Each card shows its form, saved as you type, and a ba
 | **Alpaca** | **Connect with Alpaca** to sign in, or your **API Key ID** and **Secret Key**, for US stocks and ETFs. Optional: these also come from Yahoo Finance without keys. See [Data sources](/markets/data-sources#set-up-alpaca-for-stocks-optional). |
 | **Interactive Brokers** | The **Computer** and **Port** of your Trader Workstation or IB Gateway, and **Test Connection**. See [Interactive Brokers](/markets/interactive-brokers). |
 | **Twelve Data** | Your API key. See [Twelve Data](/markets/twelve-data). |
-| **dxFeed** | **Use dxFeed**, then the public demo or your account. See [dxFeed](/markets/dxfeed). |
+| **dxFeed** | **Use dxFeed**, then the public demo, your account or your tastytrade account. See [dxFeed](/markets/dxfeed). |
 | **Oanda** | Environment, **Account ID** and **Access Token** for Oanda forex. See [Forex](/markets/forex#oanda). |
 | **Tiingo** | Your token, the background history download, and the size of the saved history with **Delete History…**. See [Forex](/markets/forex). |
 | **Bitpanda** | Your Bitpanda Fusion API key for market data, and **Test Connection**. See [Data sources](/markets/data-sources#bitpanda). |
