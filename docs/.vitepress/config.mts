@@ -127,7 +127,6 @@ export default defineConfig({
           { text: 'Debugger & profiler', link: '/pine/debugger-profiler' },
           { text: 'Doji in Pine Studio', link: '/pine/ai-assistant' },
           { text: 'What Pine supports', link: '/pine/language' },
-          { text: 'MQL5 scripts', link: '/pine/mql5' },
         ],
       },
       {
