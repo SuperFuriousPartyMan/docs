@@ -69,7 +69,7 @@ For **BingX Futures Demo**, the key needs reading and perpetual futures trading.
 Open the trading panel and pick **BingX Futures** in the pill at the top left.
 
 * **Positions**: each open position with its size, entry price, mark price, liquidation price, leverage and margin. In hedge mode a long and a short of one market are listed separately. Above them: equity, available and used margin, and unrealized profit and loss.
-* **Orders**, **History** and **Fills**: your working orders, finished orders and executions.
+* **Orders**, **History** and **Fills**: your working orders, the finished orders of the last twelve weeks, and the executions of the last seven days.
 * On a chart of the same [BingX](/markets/data-sources#perpetual-futures) perpetual, such as `BINGX:BTCUSDT.P`: lines at the entry and liquidation price of each position, and at your working orders.
 
 If the connection drops, the lines turn gray and say they are **out of date**. Check BingX before you act on them.
