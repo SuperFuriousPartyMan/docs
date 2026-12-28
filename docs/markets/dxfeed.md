@@ -28,7 +28,11 @@ With a tastytrade account, DegenView fetches the daily quote token itself, so yo
 2. On that application, choose **Manage**, then **Create Grant**, and copy the refresh token.
 3. In the **dxFeed** card choose **tastytrade** and type the **Client secret** and **Refresh token**. They are saved when you leave the fields.
 
+![Signing in with tastytrade in the dxFeed card](/images/settings/dxfeed-tastytrade.png)
+
 The card says **Signed in to tastytrade.** once it worked. Both are kept in your system's password storage; **Remove credentials** deletes them. The refresh token does not expire, so treat it like a password.
+
+tastytrade allows five data connections at once. Charts on many different timeframes can pass that, and some of them may then stop updating.
 
 ## The public demo
 
