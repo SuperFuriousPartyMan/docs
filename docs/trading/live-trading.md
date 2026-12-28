@@ -1,6 +1,6 @@
 # Live trading
 
-Live trading sends **real orders with real money** to a broker you connect. It sits next to [paper trading](/trading/paper-trading), which stays simulated and is never mixed up with it: everything live carries an amber **LIVE** marker that paper trading never uses.
+Live trading sends **real orders with real money** to a broker you connect. (A [BingX futures account](#view-a-bingx-futures-account) is view only: DegenView reads it and sends nothing.) It sits next to [paper trading](/trading/paper-trading), which stays simulated and is never mixed up with it: everything live carries an amber **LIVE** marker that paper trading never uses.
 
 ::: warning Read this first
 Live trading is new. DegenView checks every order before it is sent and asks before the ones that matter, but a market order is a real order, and the software cannot know whether you meant it. Start with an amount you can afford to lose, and use a small, far-from-the-market limit order to see how everything behaves before you rely on it.
@@ -19,7 +19,9 @@ Live trading is new. DegenView checks every order before it is sent and asks bef
 | **Kraken** (experimental) | Spot markets on Kraken | Futures, margin, Earn and tokenized stocks are not supported. Only limit orders are edited in place. It has not been tried with a real key yet, so its card carries an **Experimental** chip: start with a key that can only read, then a small limit order far from the market. |
 | **Robinhood** (experimental) | Crypto against US dollars on Robinhood | **US customers only.** Stocks and options are not supported. Market orders are sized in the coin, not in dollars. Orders cannot be edited: cancel and place a new one. Robinhood has no order preview, so the preview is an estimate, and no live order feed, so DegenView looks for changes every few seconds. It has not been tried with a real key yet, so its card carries an **Experimental** chip: start with a key that can only read, then a small limit order far from the market. |
 | **Bitpanda Fusion** (experimental) | Crypto on Bitpanda Fusion | Charts must use the [Bitpanda](/markets/data-sources#bitpanda) data source. Market, limit (good-til-cancelled) and stop-limit orders. Orders cannot be edited: cancel and place a new one. There is no order preview, so the preview is an estimate, and no live order feed, so DegenView looks for changes every few seconds. Fusion does not let DegenView tag its orders: after a lost connection, check your open orders at Bitpanda before placing the same order again. It has not been tried with a real key yet, so its card carries an **Experimental** chip: start with a key that can only read, then a small limit order far from the market. |
-| **BingX** (experimental) | Spot markets on BingX | Charts must use the [BingX](/markets/data-sources) data source, spot markets only (not its perpetuals). A new BingX key can only read: switch on spot trading for it, and leave futures, withdrawals and transfers off. Limit orders (good-til-cancelled, immediate-or-cancel, fill-or-kill, post-only) and market orders; a market buy is sized in the quote currency and a market sell in the coin. Stop-limit orders are not supported, and orders cannot be edited: cancel and place a new one. BingX has no test-order endpoint, so the preview is an estimate. It has not been tried with a real key yet, so its card carries an **Experimental** chip: start with a key that can only read, then a small limit order far from the market. |
+| **BingX** (experimental) | Spot markets on BingX | Charts must use the [BingX](/markets/data-sources) data source, spot markets only (not its perpetuals; a futures account is [view only](#view-a-bingx-futures-account)). A new BingX key can only read: switch on spot trading for it, and leave futures, withdrawals and transfers off. Limit orders (good-til-cancelled, immediate-or-cancel, fill-or-kill, post-only) and market orders; a market buy is sized in the quote currency and a market sell in the coin. Stop-limit orders are not supported, and orders cannot be edited: cancel and place a new one. BingX has no test-order endpoint, so the preview is an estimate. It has not been tried with a real key yet, so its card carries an **Experimental** chip: start with a key that can only read, then a small limit order far from the market. |
+| **BingX Futures** (experimental) | Nothing: view only | Shows your USDT-M perpetual futures account. See [View a BingX futures account](#view-a-bingx-futures-account). |
+| **BingX Futures Demo** (experimental) | Nothing: view only | The same for BingX's demo account, with simulated money. |
 | **Bitget** (experimental) | Spot markets on Bitget | Charts must use the [Bitget](/markets/data-sources) data source, spot markets only (not its perpetuals). Needs a **Unified Trading Account**: a Classic account can be upgraded on bitget.com. A key has an API key, a secret key and a passphrase you choose; leave withdrawals and transfers off. Limit orders (good-til-cancelled, immediate-or-cancel, fill-or-kill, post-only) and market orders; a market buy is sized in the quote currency and a market sell in the coin. Stop-limit orders are not supported. The preview is an estimate. Finished orders and fills go back 90 days. It has not been tried with a real key yet, so its card carries an **Experimental** chip: start with a key that can only read, then a small limit order far from the market. |
 | **Bitget Demo** (experimental) | Bitget's demo trading, simulated money | The way to try Bitget without risk; its card carries a **Test** chip. Switch to demo trading on bitget.com and create a Demo API key there: a real key is refused. Otherwise as Bitget above. |
 
@@ -44,6 +46,33 @@ Your keys never leave your Mac. They are not synced between devices, are not in 
 **Disconnect** removes the key from this Mac and stops the connection. It does **not** revoke the key at the broker (delete it in the broker's own settings for that), and orders you already placed stay live there.
 
 The page also holds your choices for trading: whether limit orders and single cancels ask first, whether to be told when orders fill, and whether to show your orders on charts. Market orders, changing an order and **Cancel all** always ask, whatever you choose.
+
+## View a BingX futures account
+
+DegenView can show a BingX USDT-M perpetual futures account next to your charts. It only reads: it places, changes and cancels **no orders**, and it moves no funds. Trade at BingX as before.
+
+It has not been tried with a real key yet, so both cards carry an **Experimental** chip.
+
+### Connect
+
+1. On bingx.com, open **Account > API management** and create a new API key. A new key can only read.
+2. Leave trading, withdrawals and transfers off. If BingX then refuses to show the futures account, switch on perpetual futures trading for the key; DegenView still sends no order.
+3. Restrict the key to your computer's public IP address.
+4. In DegenView, open **Settings ▸ Brokers ▸ BingX Futures**, paste the API key and the secret key, and click **Connect**.
+
+For **BingX Futures Demo**, the key needs reading and perpetual futures trading. BingX uses the same key for the demo and for real trading, so prefer a sub-account, restrict the key to your IP address and keep it private.
+
+### What you see
+
+![A BingX futures account: positions below a chart with entry and liquidation lines](/images/trading/bingx-futures.png)
+
+Open the trading panel and pick **BingX Futures** in the pill at the top left.
+
+* **Positions**: each open position with its size, entry price, mark price, liquidation price, leverage and margin. In hedge mode a long and a short of one market are listed separately. Above them: equity, available and used margin, and unrealized profit and loss.
+* **Orders**, **History** and **Fills**: your working orders, the finished orders of the last twelve weeks, and the executions of the last seven days.
+* On a chart of the same [BingX](/markets/data-sources#perpetual-futures) perpetual, such as `BINGX:BTCUSDT.P`: lines at the entry and liquidation price of each position, and at your working orders.
+
+If the connection drops, the lines turn gray and say they are **out of date**. Check BingX before you act on them.
 
 ## The live panel
 
@@ -100,6 +129,7 @@ When an order is placed, partly filled, filled, cancelled, expired or rejected, 
 ## Limits
 
 * Only Coinbase, Binance, Kraken, OKX, BingX, Bitget and Bitvavo spot markets, Robinhood and Bitpanda Fusion crypto and Alpaca's US stocks and ETFs are supported, with market, limit (good-til-cancelled or fill-or-kill, optionally post-only on the crypto exchanges) and stop-limit orders; Binance, Kraken, OKX, Bitvavo and Alpaca also offer immediate-or-cancel, and Alpaca adds day orders. Robinhood offers good-til-cancelled and day stop-limit orders; its limit orders offer a day order only where the account has fee tiers, and it has no post-only, fill-or-kill or immediate-or-cancel. Brackets, TWAP, scaled orders and expiry dates are not offered.
+* A BingX futures account is view only. No futures orders can be sent.
 * DegenView has no way to move funds, and never will through this feature.
 * You need to be online. Orders are not queued for later.
 * The amounts shown use `.` for decimals and `,` for thousands whatever your system language.

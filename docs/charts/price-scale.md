@@ -58,12 +58,13 @@ The last price has a label on the price axis and a dotted line across the chart.
 
 Right-click the price axis and turn on **Labels ▸ Countdown to bar close** to see how long the forming bar has left. It sits under the last price on the axis, or in its place when the label is hidden, and reads `MM:SS` under an hour, `HH:MM:SS` under a day and `2d 14h` from a day on.
 
-It counts on crypto, currency pairs, futures and US and Toronto shares, ETFs and indices. A share's bars follow its session, so:
+It counts on crypto, currency pairs, futures, US and Toronto shares, ETFs and indices, and Indian shares, ETFs and the Nifty indices. A share's bars follow its session, so:
 
 - A bar of an hour or less closes where the session cuts it. An hour bar opens at 09:30, 10:30 and so on, and the last one of a session ends at the close, or at 1 pm on a half day.
 - A day closes at the close, and a week or month at the close of its last trading day: Thursday's, when Good Friday falls in the week.
 - With the extended, 24 hour or 23 hour [session](/charts/charts#extended-and-overnight-hours) chosen, the countdown follows those hours: it runs in the pre market and after hours, and the night where the provider has one.
 - It is hidden while the market is shut: outside the session, at weekends and on holidays.
+- An Indian share or index counts within 09:15 to 15:30 Mumbai time. On a bar of a day or shorter the countdown starts with the day's first candle.
 
 It is also hidden on Renko, Kagi, Line Break, Point & Figure and Range charts, whose bars close on price moves, in replay, and on markets whose hours the app does not keep (European, Saudi, Colombian, Vietnamese and Russian shares), options and formulas of shares.
 

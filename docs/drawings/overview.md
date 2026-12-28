@@ -111,12 +111,13 @@ Picking and moving work as in TradingView.
 - A locked drawing can be selected but not moved. Dragging it moves the chart.
 - Drawings cannot be selected or moved while a drawing tool is in use.
 - Click an empty spot to clear the selection.
+- While one drawing is selected, its prices and dates are tagged on the price and time axes in the drawing's colour, and the range between them is tinted. A horizontal line shows only its price, a vertical line only its date, and freehand strokes show none.
 
 A floating toolbar appears next to it with colours, thickness, line style, text, settings, lock, hide, duplicate and delete (red).
 
 ![A selected line with its floating toolbar](/images/drawings/selected-line.png)
 
-The **Settings** button, or a double-click, opens the properties dialog. Its tabs depend on the tool: Style, Text, Coordinates and Visibility are common. Coordinates edit price and a UTC date and time. Visibility turns the drawing on or off per timeframe. Changes show live; **OK** keeps them and **Cancel** discards them.
+The **Settings** button, or a double-click, opens the properties dialog. Its tabs depend on the tool: Style, Text, Coordinates and Visibility are common. Coordinates edit price and a UTC date and time. Visibility turns the drawing on or off per timeframe. Changes show live; **OK** keeps them and **Cancel** discards them. A click outside the dialog closes it and keeps the changes.
 
 ![The properties dialog of a trend line](/images/drawings/properties.png)
 
